@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const c = require('../controllers/auth.controller');
+const auth = require('../middleware/auth');
+router.post('/signup', c.signup);
+router.post('/login', c.login);
+router.post('/forgot-password', c.forgotPassword);
+router.post('/verify-otp', c.verifyOtp);
+router.post('/reset-password', auth, c.resetPassword);
+router.get('/me', auth, c.me);
+module.exports = router;
